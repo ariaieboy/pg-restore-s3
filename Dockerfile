@@ -10,7 +10,8 @@ RUN sh -c 'echo "deb http://apt.postgresql.org/pub/repos/apt noble-pgdg main" > 
 RUN wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | apt-key add -
 
 RUN apt-get update
-RUN apt-get -yq install openssl awscli postgresql-client-17
+RUN apt-get -yq install openssl postgresql-client-17 python3-pip
+RUN pip3 install awscli --break-system-packages
 
 RUN rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
