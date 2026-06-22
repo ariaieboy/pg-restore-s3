@@ -4,10 +4,9 @@ ENV DEBIAN_FRONTEND=noninteractive
 ENV TZ=UTC
 
 RUN apt-get update
-RUN apt-get -y install wget gnupg
-RUN sh -c 'echo "deb http://apt.postgresql.org/pub/repos/apt resolute-pgdg main" > /etc/apt/sources.list.d/pgdg.list'
-
-RUN wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | apt-key add -
+RUN apt-get -y install curl ca-certificates
+RUN install -d /usr/share/postgresql-common/pgdg
+RUN curl -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc --fail https://www.postgresql.org/media/keys/ACCC4CF8.asc
 
 RUN apt-get update
 RUN apt-get -yq install openssl postgresql-client-18 python3-pip
@@ -15,18 +14,18 @@ RUN pip3 install awscli --break-system-packages
 
 RUN rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
-ENV POSTGRES_DATABASE **None**
-ENV POSTGRES_HOST **None**
-ENV POSTGRES_PORT 5432
-ENV POSTGRES_USER **None**
-ENV POSTGRES_PASSWORD **None**
-ENV S3_ACCESS_KEY_ID **None**
-ENV S3_SECRET_ACCESS_KEY **None**
-ENV S3_BUCKET **None**
-ENV S3_REGION us-west-1
-ENV S3_PATH 'backup'
-ENV S3_ENDPOINT **None**
-ENV DROP_PUBLIC 'no'
+ENV POSTGRES_DATABASE=**None**
+ENV POSTGRES_HOST=**None**
+ENV POSTGRES_PORT=5432
+ENV POSTGRES_USER=**None**
+ENV POSTGRES_PASSWORD=**None**
+ENV S3_ACCESS_KEY_ID=**None**
+ENV S3_SECRET_ACCESS_KEY=**None**
+ENV S3_BUCKET=**None**
+ENV S3_REGION=us-west-1
+ENV S3_PATH='backup'
+ENV S3_ENDPOINT=**None**
+ENV DROP_PUBLIC='no'
 
 ADD restore.sh restore.sh
 
