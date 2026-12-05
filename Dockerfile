@@ -9,7 +9,7 @@ RUN install -d /usr/share/postgresql-common/pgdg
 RUN curl -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc --fail https://www.postgresql.org/media/keys/ACCC4CF8.asc
 
 RUN apt-get update
-RUN apt-get -yq install openssl postgresql-client-18 python3-pip
+RUN apt-get -yq install openssl postgresql-client-19 python3-pip
 RUN pip3 install awscli --break-system-packages
 
 RUN rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
