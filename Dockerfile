@@ -14,6 +14,7 @@ RUN pip3 install awscli --break-system-packages
 
 RUN rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
+
 ENV POSTGRES_DATABASE=**None**
 ENV POSTGRES_HOST=**None**
 ENV POSTGRES_PORT=5432
